@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LembraÍ — Lembretes, Calendário &amp; Sugestões</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="header-conteudo">
+      <div>
+        <h1>🎉 LembraÍ</h1>
+        <p class="subtitulo-header">Datas especiais, calendário anual e sugestões sob medida.</p>
+      </div>
+      <div class="header-acoes">
+        <button id="btn-exportar" class="btn-secundario" type="button" title="Baixar backup dos seus lembretes">⬇️ Exportar</button>
+        <button id="btn-importar" class="btn-secundario" type="button" title="Restaurar backup de um arquivo JSON">⬆️ Importar</button>
+        <input type="file" id="input-importar" accept=".json,application/json" class="escondido">
+        <button id="btn-notificacao" class="btn-secundario" type="button">🔔 Ativar alertas</button>
+        <button id="btn-tema" class="btn-secundario" type="button">🌙 Modo escuro</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Banner automático com datas próximas -->
+    <section id="banner-alertas" class="banner escondido" aria-live="polite"></section>
+
+    <!-- Formulário de cadastro e edição -->
+    <section id="secao-form" class="card">
+      <h2 id="titulo-form">Adicionar nova data</h2>
+      <form id="form-lembrete">
+        <div class="form-grid">
+          <div class="campo">
+            <label for="nome">Nome da pessoa</label>
+            <input type="text" id="nome" placeholder="Ex.: Ana Silva" required>
+          </div>
+
+          <div class="campo">
+            <label for="tipo">Tipo de data</label>
+            <select id="tipo">
+              <option value="Aniversário">Aniversário</option>
+              <option value="Namoro / Casamento">Namoro / Casamento</option>
+              <option value="Amizade">Dia especial / Amizade</option>
+              <option value="Data Especial">Outra data especial</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="data">Data</label>
+            <input type="date" id="data" required>
+          </div>
+
+          <div class="campo">
+            <label for="orcamento">Faixa de orçamento padrão</label>
+            <select id="orcamento">
+              <option value="economico">💸 Econômico</option>
+              <option value="intermediario" selected>💰 Intermediário</option>
+              <option value="caprichado">💎 Caprichado</option>
+            </select>
+          </div>
+
+          <div class="campo campo-largo">
+            <label>Personalidades e interesses (marque um ou mais)</label>
+            <div id="grupo-personalidades" class="chips-personalidade">
+              <label class="chip-check">
+                <input type="checkbox" name="personalidade" value="aventureira">
+                <span>🧗 Aventureira</span>
+              </label>
+              <label class="chip-check">
+                <input type="checkbox" name="personalidade" value="caseira">
+                <span>🛋️ Caseira / Relax</span>
+              </label>
+              <label class="chip-check">
+                <input type="checkbox" name="personalidade" value="gourmet">
+                <span>🍽️ Gourmet</span>
+              </label>
+              <label class="chip-check">
+                <input type="checkbox" name="personalidade" value="geek">
+                <span>🎮 Geek / Tech</span>
+              </label>
+              <label class="chip-check">
+                <input type="checkbox" name="personalidade" value="romantica">
+                <span>🌹 Romântica</span>
+              </label>
+              <label class="chip-check">
+                <input type="checkbox" name="personalidade" value="criativa">
+                <span>🎨 Criativa</span>
+              </label>
+              <label class="chip-check">
+                <input type="checkbox" name="personalidade" value="esportiva">
+                <span>🏃 Esportiva</span>
+              </label>
+            </div>
+            <p id="erro-personalidade" class="erro-campo escondido">
+              Selecione pelo menos uma personalidade ou interesse.
+            </p>
+          </div>
+
+          <div class="campo">
+            <label for="cidade">Cidade ou destino (opcional)</label>
+            <input type="text" id="cidade" placeholder="Ex.: Campos do Jordão, SP">
+          </div>
+
+          <div class="campo">
+            <label for="obs">Gostos extras / observações (opcional)</label>
+            <input type="text" id="obs" placeholder="Ex.: Ama café especial e trilhas leves">
+          </div>
+        </div>
+
+        <div class="acoes-form">
+          <button type="submit" id="btn-salvar" class="btn-principal">+ Salvar lembrete</button>
+          <button type="button" id="btn-cancelar-edicao" class="btn-acao-menor escondido">Cancelar edição</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Seção principal: Lista ou Calendário -->
+    <section class="card">
+      <div class="topo-lista">
+        <div class="alternador-vista" role="tablist" aria-label="Modo de visualização">
+          <button id="btn-vista-lista" class="btn-vista ativa" type="button" role="tab" aria-selected="true">📋 Lista</button>
+          <button id="btn-vista-calendario" class="btn-vista" type="button" role="tab" aria-selected="false">📅 Calendário</button>
+        </div>
+        <span id="contador-lembretes" class="contador">0 datas</span>
+      </div>
+
+      <!-- Visualização em Lista -->
+      <div id="painel-lista">
+        <div class="filtros">
+          <input type="search" id="busca-nome" placeholder="Buscar por nome, cidade ou nota...">
+          <select id="filtro-periodo">
+            <option value="todos">Todas as datas</option>
+            <option value="30">Próximos 30 dias</option>
+            <option value="90">Próximos 90 dias</option>
+          </select>
+          <select id="filtro-personalidade">
+            <option value="todas">Todas as personalidades</option>
+            <option value="aventureira">Aventureira</option>
+            <option value="caseira">Caseira / Relax</option>
+            <option value="gourmet">Gourmet</option>
+            <option value="geek">Geek / Tech</option>
+            <option value="romantica">Romântica</option>
+            <option value="criativa">Criativa</option>
+            <option value="esportiva">Esportiva</option>
+          </select>
+          <select id="filtro-orcamento">
+            <option value="todos">Qualquer orçamento</option>
+            <option value="economico">💸 Econômico</option>
+            <option value="intermediario">💰 Intermediário</option>
+            <option value="caprichado">💎 Caprichado</option>
+          </select>
+        </div>
+
+        <div id="lista-lembretes" class="lista-lembretes"></div>
+      </div>
+
+      <!-- Visualização em Calendário Mensal -->
+      <div id="painel-calendario" class="escondido">
+        <div class="cal-cabecalho">
+          <div class="cal-nav">
+            <button id="cal-anterior" class="btn-acao-menor" type="button" aria-label="Mês anterior">◀</button>
+            <button id="cal-hoje" class="btn-acao-menor" type="button">Hoje</button>
+            <button id="cal-proximo" class="btn-acao-menor" type="button" aria-label="Próximo mês">▶</button>
+          </div>
+          <h3 id="cal-titulo" class="cal-titulo"></h3>
+        </div>
+
+        <div class="cal-dias-semana" aria-hidden="true">
+          <span>Dom</span>
+          <span>Seg</span>
+          <span>Ter</span>
+          <span>Qua</span>
+          <span>Qui</span>
+          <span>Sex</span>
+          <span>Sáb</span>
+        </div>
+
+        <div id="cal-grade" class="cal-grade"></div>
+
+        <div id="cal-detalhes-dia" class="cal-detalhes-dia"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de sugestões -->
+  <div id="modal-sugestoes" class="modal-fundo escondido" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-caixa">
+      <button id="modal-fechar" class="modal-fechar" type="button" aria-label="Fechar janela">&times;</button>
+      <h3 id="modal-titulo">Sugestões</h3>
+      <p id="modal-subtitulo" class="modal-subtitulo"></p>
+
+      <div class="abas">
+        <button class="aba-btn ativa" type="button" data-aba="presentes">🎁 Presentes</button>
+        <button class="aba-btn" type="button" data-aba="passeios">🗺️ Passeios</button>
+        <button class="aba-btn" type="button" data-aba="hoteis">🏨 Hotéis</button>
+        <button class="aba-btn" type="button" data-aba="turismo">📍 Pontos turísticos</button>
+      </div>
+
+      <div id="modal-filtros-orcamento" class="filtro-orcamento-modal" aria-label="Filtrar por orçamento">
+        <button class="chip-orcamento" type="button" data-orcamento="todos">Todos</button>
+        <button class="chip-orcamento" type="button" data-orcamento="economico">💸 Econômico</button>
+        <button class="chip-orcamento" type="button" data-orcamento="intermediario">💰 Intermediário</button>
+        <button class="chip-orcamento" type="button" data-orcamento="caprichado">💎 Caprichado</button>
+      </div>
+
+      <div id="modal-conteudo" class="modal-conteudo"></div>
+    </div>
+  </div>
+
+  <!-- Modal de escolha ao importar backup -->
+  <div id="modal-backup" class="modal-fundo escondido" role="dialog" aria-modal="true" aria-labelledby="backup-titulo">
+    <div class="modal-caixa modal-pequeno">
+      <button id="backup-fechar" class="modal-fechar" type="button" aria-label="Fechar">&times;</button>
+      <h3 id="backup-titulo">Importar backup</h3>
+      <p id="backup-resumo" class="modal-subtitulo"></p>
+      <div class="acoes-backup">
+        <button id="backup-mesclar" class="btn-principal btn-sem-margem" type="button">➕ Mesclar com as atuais</button>
+        <button id="backup-substituir" class="btn-perigo" type="button">♻️ Substituir tudo</button>
+        <button id="backup-cancelar" class="btn-acao-menor" type="button">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificação rápida (toast) -->
+  <div id="toast" class="toast escondido" role="status" aria-live="polite"></div>
+
+  <footer>
+    <p>LembraÍ — Seus dados ficam salvos neste navegador. Use <strong>Exportar</strong> para guardar uma cópia e <strong>Agenda</strong> para alarmes no celular.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
