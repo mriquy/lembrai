@@ -12,7 +12,7 @@
     <div class="header-conteudo">
       <div>
         <h1>🎉 LembraÍ</h1>
-        <p class="subtitulo-header">Datas especiais, calendário anual e sugestões sob medida.</p>
+        <p class="subtitulo-header">Datas especiais, calendário com feriados, planejamento e sugestões sob medida.</p>
       </div>
       <div class="header-acoes">
         <button id="btn-exportar" class="btn-secundario" type="button" title="Baixar backup dos seus lembretes">⬇️ Exportar</button>
@@ -54,12 +54,28 @@
           </div>
 
           <div class="campo">
+            <label for="relacao">Relação (opcional)</label>
+            <select id="relacao">
+              <option value="">Não especificada</option>
+              <option value="familia">Família</option>
+              <option value="amor">Amor / Parceiro(a)</option>
+              <option value="amizade">Amigo(a)</option>
+              <option value="trabalho">Trabalho / Conhecido</option>
+            </select>
+          </div>
+
+          <div class="campo">
             <label for="orcamento">Faixa de orçamento padrão</label>
             <select id="orcamento">
               <option value="economico">💸 Econômico</option>
               <option value="intermediario" selected>💰 Intermediário</option>
               <option value="caprichado">💎 Caprichado</option>
             </select>
+          </div>
+
+          <div class="campo">
+            <label for="whatsapp">WhatsApp (opcional)</label>
+            <input type="tel" id="whatsapp" placeholder="Ex.: 19 99999-9999">
           </div>
 
           <div class="campo campo-largo">
@@ -104,7 +120,7 @@
             <input type="text" id="cidade" placeholder="Ex.: Campos do Jordão, SP">
           </div>
 
-          <div class="campo">
+          <div class="campo campo-obs">
             <label for="obs">Gostos extras / observações (opcional)</label>
             <input type="text" id="obs" placeholder="Ex.: Ama café especial e trilhas leves">
           </div>
@@ -166,6 +182,10 @@
             <button id="cal-proximo" class="btn-acao-menor" type="button" aria-label="Próximo mês">▶</button>
           </div>
           <h3 id="cal-titulo" class="cal-titulo"></h3>
+          <label class="toggle-feriados">
+            <input type="checkbox" id="toggle-feriados" checked>
+            <span>Mostrar feriados BR</span>
+          </label>
         </div>
 
         <div class="cal-dias-semana" aria-hidden="true">
@@ -180,6 +200,11 @@
 
         <div id="cal-grade" class="cal-grade"></div>
 
+        <div class="cal-legenda">
+          <span><i class="legenda-dot pessoal"></i> Suas datas</span>
+          <span><i class="legenda-dot feriado"></i> Feriados e datas comemorativas</span>
+        </div>
+
         <div id="cal-detalhes-dia" class="cal-detalhes-dia"></div>
       </div>
     </section>
@@ -193,10 +218,10 @@
       <p id="modal-subtitulo" class="modal-subtitulo"></p>
 
       <div class="abas">
-        <button class="aba-btn ativa" type="button" data-aba="presentes">🎁 Presentes</button>
-        <button class="aba-btn" type="button" data-aba="passeios">🗺️ Passeios</button>
-        <button class="aba-btn" type="button" data-aba="hoteis">🏨 Hotéis</button>
-        <button class="aba-btn" type="button" data-aba="turismo">📍 Pontos turísticos</button>
+        <button class="aba-btn aba-sug ativa" type="button" data-aba="presentes">🎁 Presentes</button>
+        <button class="aba-btn aba-sug" type="button" data-aba="passeios">🗺️ Passeios</button>
+        <button class="aba-btn aba-sug" type="button" data-aba="hoteis">🏨 Hotéis</button>
+        <button class="aba-btn aba-sug" type="button" data-aba="turismo">📍 Pontos turísticos</button>
       </div>
 
       <div id="modal-filtros-orcamento" class="filtro-orcamento-modal" aria-label="Filtrar por orçamento">
@@ -207,6 +232,47 @@
       </div>
 
       <div id="modal-conteudo" class="modal-conteudo"></div>
+    </div>
+  </div>
+
+  <!-- Modal de planejamento (Checklist + Histórico de presentes) -->
+  <div id="modal-plano" class="modal-fundo escondido" role="dialog" aria-modal="true" aria-labelledby="plano-titulo">
+    <div class="modal-caixa">
+      <button id="plano-fechar" class="modal-fechar" type="button" aria-label="Fechar janela">&times;</button>
+      <h3 id="plano-titulo">Planejamento</h3>
+      <p id="plano-subtitulo" class="modal-subtitulo"></p>
+
+      <div class="abas">
+        <button class="aba-btn aba-plano ativa" type="button" data-aba-plano="checklist">✅ Checklist</button>
+        <button class="aba-btn aba-plano" type="button" data-aba-plano="historico">🎁 Presentes já dados</button>
+      </div>
+
+      <div id="plano-conteudo" class="modal-conteudo"></div>
+    </div>
+  </div>
+
+  <!-- Modal de mensagem para WhatsApp -->
+  <div id="modal-whatsapp" class="modal-fundo escondido" role="dialog" aria-modal="true" aria-labelledby="whats-titulo">
+    <div class="modal-caixa modal-medio">
+      <button id="whats-fechar" class="modal-fechar" type="button" aria-label="Fechar janela">&times;</button>
+      <h3 id="whats-titulo">Mensagem no WhatsApp</h3>
+      <p id="whats-subtitulo" class="modal-subtitulo"></p>
+
+      <div class="tons-whatsapp" aria-label="Tom da mensagem">
+        <button class="chip-tom ativo" type="button" data-tom="carinhosa">❤️ Carinhosa</button>
+        <button class="chip-tom" type="button" data-tom="divertida">😄 Divertida</button>
+        <button class="chip-tom" type="button" data-tom="curta">⚡ Curta</button>
+        <button class="chip-tom" type="button" data-tom="respeitosa">🤝 Respeitosa</button>
+      </div>
+
+      <label for="whats-texto" class="label-modal">Edite o texto se quiser antes de enviar:</label>
+      <textarea id="whats-texto" rows="5"></textarea>
+      <p id="whats-dica-tel" class="dica-modal"></p>
+
+      <div class="acoes-whatsapp">
+        <a id="whats-abrir" class="btn-whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer">💬 Abrir no WhatsApp</a>
+        <button id="whats-copiar" class="btn-acao-menor" type="button">📋 Copiar mensagem</button>
+      </div>
     </div>
   </div>
 
@@ -228,7 +294,7 @@
   <div id="toast" class="toast escondido" role="status" aria-live="polite"></div>
 
   <footer>
-    <p>LembraÍ — Seus dados ficam salvos neste navegador. Use <strong>Exportar</strong> para guardar uma cópia e <strong>Agenda</strong> para alarmes no celular.</p>
+    <p>LembraÍ — Seus dados ficam salvos neste navegador. Use <strong>Exportar</strong> para guardar uma cópia completa (incluindo checklist e histórico) e <strong>Agenda</strong> para alarmes no celular.</p>
   </footer>
 
   <script src="script.js"></script>
