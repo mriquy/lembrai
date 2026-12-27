@@ -8,18 +8,276 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+  <!-- Biblioteca de ícones SVG (carrega rápido e funciona em qualquer sistema) -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="ico-cake" viewBox="0 0 24 24">
+        <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/>
+        <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/>
+        <path d="M2 21h20"/>
+        <path d="M7 8v3"/>
+        <path d="M12 8v3"/>
+        <path d="M17 8v3"/>
+        <path d="M7 4v1"/>
+        <path d="M12 4v1"/>
+        <path d="M17 4v1"/>
+      </symbol>
+      <symbol id="ico-download" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </symbol>
+      <symbol id="ico-upload" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="17 8 12 3 7 8"/>
+        <line x1="12" y1="3" x2="12" y2="15"/>
+      </symbol>
+      <symbol id="ico-bell" viewBox="0 0 24 24">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </symbol>
+      <symbol id="ico-bell-ring" viewBox="0 0 24 24">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        <path d="M2 8c0-2.2.7-4.3 2-6"/>
+        <path d="M22 8a10 10 0 0 0-2-6"/>
+      </symbol>
+      <symbol id="ico-moon" viewBox="0 0 24 24">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </symbol>
+      <symbol id="ico-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </symbol>
+      <symbol id="ico-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
+      </symbol>
+      <symbol id="ico-mountain" viewBox="0 0 24 24">
+        <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+      </symbol>
+      <symbol id="ico-sofa" viewBox="0 0 24 24">
+        <path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/>
+        <path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0z"/>
+        <path d="M4 18v2"/>
+        <path d="M20 18v2"/>
+      </symbol>
+      <symbol id="ico-utensils" viewBox="0 0 24 24">
+        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+        <path d="M7 2v20"/>
+        <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+      </symbol>
+      <symbol id="ico-gamepad" viewBox="0 0 24 24">
+        <line x1="6" y1="12" x2="10" y2="12"/>
+        <line x1="8" y1="10" x2="8" y2="14"/>
+        <line x1="15" y1="13" x2="15.01" y2="13"/>
+        <line x1="18" y1="11" x2="18.01" y2="11"/>
+        <rect x="2" y="6" width="20" height="12" rx="2"/>
+      </symbol>
+      <symbol id="ico-heart" viewBox="0 0 24 24">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+      </symbol>
+      <symbol id="ico-palette" viewBox="0 0 24 24">
+        <circle cx="13.5" cy="6.5" r="0.7"/>
+        <circle cx="17.5" cy="10.5" r="0.7"/>
+        <circle cx="8.5" cy="7.5" r="0.7"/>
+        <circle cx="6.5" cy="12.5" r="0.7"/>
+        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+      </symbol>
+      <symbol id="ico-trophy" viewBox="0 0 24 24">
+        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+        <path d="M4 22h16"/>
+        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+      </symbol>
+      <symbol id="ico-wallet" viewBox="0 0 24 24">
+        <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/>
+        <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/>
+        <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>
+      </symbol>
+      <symbol id="ico-dollar" viewBox="0 0 24 24">
+        <line x1="12" y1="1" x2="12" y2="23"/>
+        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+      </symbol>
+      <symbol id="ico-gem" viewBox="0 0 24 24">
+        <polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/>
+        <path d="M12 22 8 9l4-6 4 6-4 13"/>
+        <path d="M2 9h20"/>
+      </symbol>
+      <symbol id="ico-list" viewBox="0 0 24 24">
+        <line x1="8" y1="6" x2="21" y2="6"/>
+        <line x1="8" y1="12" x2="21" y2="12"/>
+        <line x1="8" y1="18" x2="21" y2="18"/>
+        <line x1="3" y1="6" x2="3.01" y2="6"/>
+        <line x1="3" y1="12" x2="3.01" y2="12"/>
+        <line x1="3" y1="18" x2="3.01" y2="18"/>
+      </symbol>
+      <symbol id="ico-calendar" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+        <line x1="16" y1="2" x2="16" y2="6"/>
+        <line x1="8" y1="2" x2="8" y2="6"/>
+        <line x1="3" y1="10" x2="21" y2="10"/>
+      </symbol>
+      <symbol id="ico-calendar-plus" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+        <line x1="16" y1="2" x2="16" y2="6"/>
+        <line x1="8" y1="2" x2="8" y2="6"/>
+        <line x1="3" y1="10" x2="21" y2="10"/>
+        <line x1="12" y1="14" x2="12" y2="18"/>
+        <line x1="10" y1="16" x2="14" y2="16"/>
+      </symbol>
+      <symbol id="ico-chevron-left" viewBox="0 0 24 24">
+        <polyline points="15 18 9 12 15 6"/>
+      </symbol>
+      <symbol id="ico-chevron-right" viewBox="0 0 24 24">
+        <polyline points="9 18 15 12 9 6"/>
+      </symbol>
+      <symbol id="ico-gift" viewBox="0 0 24 24">
+        <polyline points="20 12 20 22 4 22 4 12"/>
+        <rect x="2" y="7" width="20" height="5"/>
+        <line x1="12" y1="22" x2="12" y2="7"/>
+        <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+        <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+      </symbol>
+      <symbol id="ico-map" viewBox="0 0 24 24">
+        <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+        <line x1="8" y1="2" x2="8" y2="18"/>
+        <line x1="16" y1="6" x2="16" y2="22"/>
+      </symbol>
+      <symbol id="ico-hotel" viewBox="0 0 24 24">
+        <path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z"/>
+        <path d="M9 22v-4h6v4"/>
+        <path d="M8 6h.01"/>
+        <path d="M16 6h.01"/>
+        <path d="M12 6h.01"/>
+        <path d="M12 10h.01"/>
+        <path d="M12 14h.01"/>
+        <path d="M16 10h.01"/>
+        <path d="M16 14h.01"/>
+        <path d="M8 10h.01"/>
+        <path d="M8 14h.01"/>
+      </symbol>
+      <symbol id="ico-map-pin" viewBox="0 0 24 24">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </symbol>
+      <symbol id="ico-check-square" viewBox="0 0 24 24">
+        <polyline points="9 11 12 14 22 4"/>
+        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+      </symbol>
+      <symbol id="ico-sparkles" viewBox="0 0 24 24">
+        <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>
+        <path d="M5 3v4"/>
+        <path d="M3 5h4"/>
+        <path d="M19 17v4"/>
+        <path d="M17 19h4"/>
+      </symbol>
+      <symbol id="ico-clipboard" viewBox="0 0 24 24">
+        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+      </symbol>
+      <symbol id="ico-message" viewBox="0 0 24 24">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </symbol>
+      <symbol id="ico-edit" viewBox="0 0 24 24">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+      </symbol>
+      <symbol id="ico-trash" viewBox="0 0 24 24">
+        <polyline points="3 6 5 6 21 6"/>
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+        <line x1="10" y1="11" x2="10" y2="17"/>
+        <line x1="14" y1="11" x2="14" y2="17"/>
+      </symbol>
+      <symbol id="ico-save" viewBox="0 0 24 24">
+        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+        <polyline points="17 21 17 13 7 13 7 21"/>
+        <polyline points="7 3 7 8 15 8"/>
+      </symbol>
+      <symbol id="ico-plus" viewBox="0 0 24 24">
+        <line x1="12" y1="5" x2="12" y2="19"/>
+        <line x1="5" y1="12" x2="19" y2="12"/>
+      </symbol>
+      <symbol id="ico-refresh" viewBox="0 0 24 24">
+        <polyline points="23 4 23 10 17 10"/>
+        <polyline points="1 20 1 14 7 14"/>
+        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+      </symbol>
+      <symbol id="ico-copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+      </symbol>
+      <symbol id="ico-smile" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+        <line x1="9" y1="9" x2="9.01" y2="9"/>
+        <line x1="15" y1="9" x2="15.01" y2="9"/>
+      </symbol>
+      <symbol id="ico-zap" viewBox="0 0 24 24">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+      </symbol>
+      <symbol id="ico-users" viewBox="0 0 24 24">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </symbol>
+      <symbol id="ico-flag" viewBox="0 0 24 24">
+        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+        <line x1="4" y1="22" x2="4" y2="15"/>
+      </symbol>
+      <symbol id="ico-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </symbol>
+      <symbol id="ico-shopping-bag" viewBox="0 0 24 24">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+      </symbol>
+      <symbol id="ico-x" viewBox="0 0 24 24">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <header>
     <div class="header-conteudo">
       <div>
-        <h1>🎉 LembraÍ</h1>
+        <h1>
+          <svg class="ico ico-logo" aria-hidden="true"><use href="#ico-cake"></use></svg>
+          LembraÍ
+        </h1>
         <p class="subtitulo-header">Datas especiais, calendário com feriados, planejamento e sugestões sob medida.</p>
       </div>
       <div class="header-acoes">
-        <button id="btn-exportar" class="btn-secundario" type="button" title="Baixar backup dos seus lembretes">⬇️ Exportar</button>
-        <button id="btn-importar" class="btn-secundario" type="button" title="Restaurar backup de um arquivo JSON">⬆️ Importar</button>
+        <button id="btn-exportar" class="btn-secundario" type="button" title="Baixar backup dos seus lembretes">
+          <svg class="ico" aria-hidden="true"><use href="#ico-download"></use></svg>
+          Exportar
+        </button>
+        <button id="btn-importar" class="btn-secundario" type="button" title="Restaurar backup de um arquivo JSON">
+          <svg class="ico" aria-hidden="true"><use href="#ico-upload"></use></svg>
+          Importar
+        </button>
         <input type="file" id="input-importar" accept=".json,application/json" class="escondido">
-        <button id="btn-notificacao" class="btn-secundario" type="button">🔔 Ativar alertas</button>
-        <button id="btn-tema" class="btn-secundario" type="button">🌙 Modo escuro</button>
+        <button id="btn-notificacao" class="btn-secundario" type="button">
+          <svg class="ico" aria-hidden="true"><use href="#ico-bell"></use></svg>
+          Ativar alertas
+        </button>
+        <button id="btn-tema" class="btn-secundario" type="button">
+          <svg class="ico" aria-hidden="true"><use href="#ico-moon"></use></svg>
+          Modo escuro
+        </button>
       </div>
     </div>
   </header>
@@ -67,9 +325,9 @@
           <div class="campo">
             <label for="orcamento">Faixa de orçamento padrão</label>
             <select id="orcamento">
-              <option value="economico">💸 Econômico</option>
-              <option value="intermediario" selected>💰 Intermediário</option>
-              <option value="caprichado">💎 Caprichado</option>
+              <option value="economico">Econômico ($)</option>
+              <option value="intermediario" selected>Intermediário ($$)</option>
+              <option value="caprichado">Caprichado ($$$)</option>
             </select>
           </div>
 
@@ -83,31 +341,52 @@
             <div id="grupo-personalidades" class="chips-personalidade">
               <label class="chip-check">
                 <input type="checkbox" name="personalidade" value="aventureira">
-                <span>🧗 Aventureira</span>
+                <span>
+                  <svg class="ico" aria-hidden="true"><use href="#ico-mountain"></use></svg>
+                  Aventureira
+                </span>
               </label>
               <label class="chip-check">
                 <input type="checkbox" name="personalidade" value="caseira">
-                <span>🛋️ Caseira / Relax</span>
+                <span>
+                  <svg class="ico" aria-hidden="true"><use href="#ico-sofa"></use></svg>
+                  Caseira / Relax
+                </span>
               </label>
               <label class="chip-check">
                 <input type="checkbox" name="personalidade" value="gourmet">
-                <span>🍽️ Gourmet</span>
+                <span>
+                  <svg class="ico" aria-hidden="true"><use href="#ico-utensils"></use></svg>
+                  Gourmet
+                </span>
               </label>
               <label class="chip-check">
                 <input type="checkbox" name="personalidade" value="geek">
-                <span>🎮 Geek / Tech</span>
+                <span>
+                  <svg class="ico" aria-hidden="true"><use href="#ico-gamepad"></use></svg>
+                  Geek / Tech
+                </span>
               </label>
               <label class="chip-check">
                 <input type="checkbox" name="personalidade" value="romantica">
-                <span>🌹 Romântica</span>
+                <span>
+                  <svg class="ico" aria-hidden="true"><use href="#ico-heart"></use></svg>
+                  Romântica
+                </span>
               </label>
               <label class="chip-check">
                 <input type="checkbox" name="personalidade" value="criativa">
-                <span>🎨 Criativa</span>
+                <span>
+                  <svg class="ico" aria-hidden="true"><use href="#ico-palette"></use></svg>
+                  Criativa
+                </span>
               </label>
               <label class="chip-check">
                 <input type="checkbox" name="personalidade" value="esportiva">
-                <span>🏃 Esportiva</span>
+                <span>
+                  <svg class="ico" aria-hidden="true"><use href="#ico-trophy"></use></svg>
+                  Esportiva
+                </span>
               </label>
             </div>
             <p id="erro-personalidade" class="erro-campo escondido">
@@ -127,7 +406,10 @@
         </div>
 
         <div class="acoes-form">
-          <button type="submit" id="btn-salvar" class="btn-principal">+ Salvar lembrete</button>
+          <button type="submit" id="btn-salvar" class="btn-principal">
+            <svg class="ico" aria-hidden="true"><use href="#ico-plus"></use></svg>
+            Salvar lembrete
+          </button>
           <button type="button" id="btn-cancelar-edicao" class="btn-acao-menor escondido">Cancelar edição</button>
         </div>
       </form>
@@ -137,8 +419,14 @@
     <section class="card">
       <div class="topo-lista">
         <div class="alternador-vista" role="tablist" aria-label="Modo de visualização">
-          <button id="btn-vista-lista" class="btn-vista ativa" type="button" role="tab" aria-selected="true">📋 Lista</button>
-          <button id="btn-vista-calendario" class="btn-vista" type="button" role="tab" aria-selected="false">📅 Calendário</button>
+          <button id="btn-vista-lista" class="btn-vista ativa" type="button" role="tab" aria-selected="true">
+            <svg class="ico" aria-hidden="true"><use href="#ico-list"></use></svg>
+            Lista
+          </button>
+          <button id="btn-vista-calendario" class="btn-vista" type="button" role="tab" aria-selected="false">
+            <svg class="ico" aria-hidden="true"><use href="#ico-calendar"></use></svg>
+            Calendário
+          </button>
         </div>
         <span id="contador-lembretes" class="contador">0 datas</span>
       </div>
@@ -164,9 +452,9 @@
           </select>
           <select id="filtro-orcamento">
             <option value="todos">Qualquer orçamento</option>
-            <option value="economico">💸 Econômico</option>
-            <option value="intermediario">💰 Intermediário</option>
-            <option value="caprichado">💎 Caprichado</option>
+            <option value="economico">Econômico ($)</option>
+            <option value="intermediario">Intermediário ($$)</option>
+            <option value="caprichado">Caprichado ($$$)</option>
           </select>
         </div>
 
@@ -177,9 +465,13 @@
       <div id="painel-calendario" class="escondido">
         <div class="cal-cabecalho">
           <div class="cal-nav">
-            <button id="cal-anterior" class="btn-acao-menor" type="button" aria-label="Mês anterior">◀</button>
+            <button id="cal-anterior" class="btn-acao-menor" type="button" aria-label="Mês anterior">
+              <svg class="ico" aria-hidden="true"><use href="#ico-chevron-left"></use></svg>
+            </button>
             <button id="cal-hoje" class="btn-acao-menor" type="button">Hoje</button>
-            <button id="cal-proximo" class="btn-acao-menor" type="button" aria-label="Próximo mês">▶</button>
+            <button id="cal-proximo" class="btn-acao-menor" type="button" aria-label="Próximo mês">
+              <svg class="ico" aria-hidden="true"><use href="#ico-chevron-right"></use></svg>
+            </button>
           </div>
           <h3 id="cal-titulo" class="cal-titulo"></h3>
           <label class="toggle-feriados">
@@ -218,17 +510,38 @@
       <p id="modal-subtitulo" class="modal-subtitulo"></p>
 
       <div class="abas">
-        <button class="aba-btn aba-sug ativa" type="button" data-aba="presentes">🎁 Presentes</button>
-        <button class="aba-btn aba-sug" type="button" data-aba="passeios">🗺️ Passeios</button>
-        <button class="aba-btn aba-sug" type="button" data-aba="hoteis">🏨 Hotéis</button>
-        <button class="aba-btn aba-sug" type="button" data-aba="turismo">📍 Pontos turísticos</button>
+        <button class="aba-btn aba-sug ativa" type="button" data-aba="presentes">
+          <svg class="ico" aria-hidden="true"><use href="#ico-gift"></use></svg>
+          Presentes
+        </button>
+        <button class="aba-btn aba-sug" type="button" data-aba="passeios">
+          <svg class="ico" aria-hidden="true"><use href="#ico-map"></use></svg>
+          Passeios
+        </button>
+        <button class="aba-btn aba-sug" type="button" data-aba="hoteis">
+          <svg class="ico" aria-hidden="true"><use href="#ico-hotel"></use></svg>
+          Hotéis
+        </button>
+        <button class="aba-btn aba-sug" type="button" data-aba="turismo">
+          <svg class="ico" aria-hidden="true"><use href="#ico-map-pin"></use></svg>
+          Pontos turísticos
+        </button>
       </div>
 
       <div id="modal-filtros-orcamento" class="filtro-orcamento-modal" aria-label="Filtrar por orçamento">
         <button class="chip-orcamento" type="button" data-orcamento="todos">Todos</button>
-        <button class="chip-orcamento" type="button" data-orcamento="economico">💸 Econômico</button>
-        <button class="chip-orcamento" type="button" data-orcamento="intermediario">💰 Intermediário</button>
-        <button class="chip-orcamento" type="button" data-orcamento="caprichado">💎 Caprichado</button>
+        <button class="chip-orcamento" type="button" data-orcamento="economico">
+          <svg class="ico" aria-hidden="true"><use href="#ico-wallet"></use></svg>
+          Econômico
+        </button>
+        <button class="chip-orcamento" type="button" data-orcamento="intermediario">
+          <svg class="ico" aria-hidden="true"><use href="#ico-dollar"></use></svg>
+          Intermediário
+        </button>
+        <button class="chip-orcamento" type="button" data-orcamento="caprichado">
+          <svg class="ico" aria-hidden="true"><use href="#ico-gem"></use></svg>
+          Caprichado
+        </button>
       </div>
 
       <div id="modal-conteudo" class="modal-conteudo"></div>
@@ -243,8 +556,14 @@
       <p id="plano-subtitulo" class="modal-subtitulo"></p>
 
       <div class="abas">
-        <button class="aba-btn aba-plano ativa" type="button" data-aba-plano="checklist">✅ Checklist</button>
-        <button class="aba-btn aba-plano" type="button" data-aba-plano="historico">🎁 Presentes já dados</button>
+        <button class="aba-btn aba-plano ativa" type="button" data-aba-plano="checklist">
+          <svg class="ico" aria-hidden="true"><use href="#ico-check-square"></use></svg>
+          Checklist
+        </button>
+        <button class="aba-btn aba-plano" type="button" data-aba-plano="historico">
+          <svg class="ico" aria-hidden="true"><use href="#ico-gift"></use></svg>
+          Presentes já dados
+        </button>
       </div>
 
       <div id="plano-conteudo" class="modal-conteudo"></div>
@@ -259,10 +578,22 @@
       <p id="whats-subtitulo" class="modal-subtitulo"></p>
 
       <div class="tons-whatsapp" aria-label="Tom da mensagem">
-        <button class="chip-tom ativo" type="button" data-tom="carinhosa">❤️ Carinhosa</button>
-        <button class="chip-tom" type="button" data-tom="divertida">😄 Divertida</button>
-        <button class="chip-tom" type="button" data-tom="curta">⚡ Curta</button>
-        <button class="chip-tom" type="button" data-tom="respeitosa">🤝 Respeitosa</button>
+        <button class="chip-tom ativo" type="button" data-tom="carinhosa">
+          <svg class="ico" aria-hidden="true"><use href="#ico-heart"></use></svg>
+          Carinhosa
+        </button>
+        <button class="chip-tom" type="button" data-tom="divertida">
+          <svg class="ico" aria-hidden="true"><use href="#ico-smile"></use></svg>
+          Divertida
+        </button>
+        <button class="chip-tom" type="button" data-tom="curta">
+          <svg class="ico" aria-hidden="true"><use href="#ico-zap"></use></svg>
+          Curta
+        </button>
+        <button class="chip-tom" type="button" data-tom="respeitosa">
+          <svg class="ico" aria-hidden="true"><use href="#ico-users"></use></svg>
+          Respeitosa
+        </button>
       </div>
 
       <label for="whats-texto" class="label-modal">Edite o texto se quiser antes de enviar:</label>
@@ -270,8 +601,14 @@
       <p id="whats-dica-tel" class="dica-modal"></p>
 
       <div class="acoes-whatsapp">
-        <a id="whats-abrir" class="btn-whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer">💬 Abrir no WhatsApp</a>
-        <button id="whats-copiar" class="btn-acao-menor" type="button">📋 Copiar mensagem</button>
+        <a id="whats-abrir" class="btn-whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer">
+          <svg class="ico" aria-hidden="true"><use href="#ico-message"></use></svg>
+          Abrir no WhatsApp
+        </a>
+        <button id="whats-copiar" class="btn-acao-menor" type="button">
+          <svg class="ico" aria-hidden="true"><use href="#ico-copy"></use></svg>
+          Copiar mensagem
+        </button>
       </div>
     </div>
   </div>
@@ -283,8 +620,14 @@
       <h3 id="backup-titulo">Importar backup</h3>
       <p id="backup-resumo" class="modal-subtitulo"></p>
       <div class="acoes-backup">
-        <button id="backup-mesclar" class="btn-principal btn-sem-margem" type="button">➕ Mesclar com as atuais</button>
-        <button id="backup-substituir" class="btn-perigo" type="button">♻️ Substituir tudo</button>
+        <button id="backup-mesclar" class="btn-principal btn-sem-margem" type="button">
+          <svg class="ico" aria-hidden="true"><use href="#ico-plus"></use></svg>
+          Mesclar com as atuais
+        </button>
+        <button id="backup-substituir" class="btn-perigo" type="button">
+          <svg class="ico" aria-hidden="true"><use href="#ico-refresh"></use></svg>
+          Substituir tudo
+        </button>
         <button id="backup-cancelar" class="btn-acao-menor" type="button">Cancelar</button>
       </div>
     </div>

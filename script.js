@@ -3,9 +3,9 @@ const CHAVE_TEMA = 'lembrai_tema_escuro';
 const CHAVE_FERIADOS = 'lembrai_mostrar_feriados';
 
 const ORCAMENTOS = {
-  economico: { label: 'Econômico', emoji: '💸', busca: 'barato acessível' },
-  intermediario: { label: 'Intermediário', emoji: '💰', busca: 'bom custo benefício' },
-  caprichado: { label: 'Caprichado', emoji: '💎', busca: 'especial luxo' }
+  economico: { label: 'Econômico', icone: 'wallet', busca: 'barato acessível' },
+  intermediario: { label: 'Intermediário', icone: 'dollar', busca: 'bom custo benefício' },
+  caprichado: { label: 'Caprichado', icone: 'gem', busca: 'especial luxo' }
 };
 
 const RELACOES = {
@@ -18,7 +18,7 @@ const RELACOES = {
 const SUGESTOES = {
   aventureira: {
     label: 'Aventureira',
-    emoji: '🧗',
+    icone: 'mountain',
     buscaHotel: 'chalé cabana hotel fazenda natureza',
     buscaTurismo: 'parque natural mirante cachoeira trilha',
     presentes: {
@@ -44,7 +44,7 @@ const SUGESTOES = {
   },
   caseira: {
     label: 'Caseira / Relax',
-    emoji: '🛋️',
+    icone: 'sofa',
     buscaHotel: 'pousada spa relaxante hidromassagem',
     buscaTurismo: 'jardim botanico spa cafeteria aconchegante',
     presentes: {
@@ -70,7 +70,7 @@ const SUGESTOES = {
   },
   gourmet: {
     label: 'Gourmet',
-    emoji: '🍽️',
+    icone: 'utensils',
     buscaHotel: 'hotel boutique gastronomico restaurante',
     buscaTurismo: 'mercado municipal restaurante vinicola rota gastronomica',
     presentes: {
@@ -96,7 +96,7 @@ const SUGESTOES = {
   },
   geek: {
     label: 'Geek / Tech',
-    emoji: '🎮',
+    icone: 'gamepad',
     buscaHotel: 'hotel moderno design tecnologia',
     buscaTurismo: 'museu ciencia tecnologia planetario escape room',
     presentes: {
@@ -122,7 +122,7 @@ const SUGESTOES = {
   },
   romantica: {
     label: 'Romântica',
-    emoji: '🌹',
+    icone: 'heart',
     buscaHotel: 'hotel pousada romantica vista',
     buscaTurismo: 'centro historico teatro mirante por do sol',
     presentes: {
@@ -148,7 +148,7 @@ const SUGESTOES = {
   },
   criativa: {
     label: 'Criativa',
-    emoji: '🎨',
+    icone: 'palette',
     buscaHotel: 'hotel design arte boutique criativo',
     buscaTurismo: 'museu arte galeria centro cultural feira artesanato',
     presentes: {
@@ -174,7 +174,7 @@ const SUGESTOES = {
   },
   esportiva: {
     label: 'Esportiva',
-    emoji: '🏃',
+    icone: 'trophy',
     buscaHotel: 'hotel resort academia piscina esportes',
     buscaTurismo: 'parque ciclovia estadio esportes ao ar livre',
     presentes: {
@@ -305,6 +305,11 @@ let diaSelecionado = {
 };
 
 // --- Utilidades ---
+function icone(nome, classe = '') {
+  const cls = classe ? `ico ${classe}` : 'ico';
+  return `<svg class="${cls}" aria-hidden="true"><use href="#ico-${nome}"></use></svg>`;
+}
+
 function gerarId() {
   return `${Date.now()}-${Math.random().toString(16).slice(2, 8)}`;
 }
@@ -602,8 +607,8 @@ function resumoPlano(item) {
   const feitosCk = item.checklist.filter((c) => c.feito).length;
   const totalHist = item.historicoPresentes.length;
   const partes = [];
-  if (totalCk > 0) partes.push(`✅ ${feitosCk}/${totalCk}`);
-  if (totalHist > 0) partes.push(`🎁 ${totalHist} já dado${totalHist === 1 ? '' : 's'}`);
+  if (totalCk > 0) partes.push({ icone: 'check-square', texto: `${feitosCk}/${totalCk}` });
+  if (totalHist > 0) partes.push({ icone: 'gift', texto: `${totalHist} já dado${totalHist === 1 ? '' : 's'}` });
   return partes;
 }
 
@@ -622,7 +627,7 @@ function entrarModoEdicao(item) {
   erroPersonalidade.classList.add('escondido');
 
   tituloForm.textContent = `Editando: ${item.nome}`;
-  btnSalvar.textContent = '💾 Salvar alterações';
+  btnSalvar.innerHTML = `${icone('save')} Salvar alterações`;
   btnCancelarEdicao.classList.remove('escondido');
 
   secaoForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -637,7 +642,7 @@ function sairModoEdicao() {
   erroPersonalidade.classList.add('escondido');
 
   tituloForm.textContent = 'Adicionar nova data';
-  btnSalvar.textContent = '+ Salvar lembrete';
+  btnSalvar.innerHTML = `${icone('plus')} Salvar lembrete`;
   btnCancelarEdicao.classList.add('escondido');
 }
 
@@ -664,14 +669,14 @@ function atualizarBanner() {
   if (hojeItens.length > 0) {
     bannerEl.classList.add('hoje');
     const nomes = hojeItens.map((i) => `${escaparHTML(i.nome)} (${escaparHTML(i.tipo)})`).join(', ');
-    bannerEl.innerHTML = `<strong>🎉 É hoje!</strong> Prepare os parabéns para: ${nomes}. Clique em 💬 nos cards para enviar mensagem no WhatsApp.`;
+    bannerEl.innerHTML = `<strong>${icone('cake')} É hoje!</strong> Prepare os parabéns para: ${nomes}. Clique no ícone ${icone('message')} nos cards para enviar mensagem no WhatsApp.`;
   } else {
     bannerEl.classList.remove('hoje');
     proximosItens.sort((a, b) => a.dias - b.dias);
     const resumo = proximosItens
       .map((p) => `${escaparHTML(p.item.nome)} (em ${p.dias} ${p.dias === 1 ? 'dia' : 'dias'})`)
       .join(' • ');
-    bannerEl.innerHTML = `<strong>⏰ Datas chegando esta semana!</strong> ${resumo}`;
+    bannerEl.innerHTML = `<strong>${icone('clock')} Datas chegando esta semana!</strong> ${resumo}`;
   }
 }
 
@@ -714,13 +719,13 @@ function renderizarLista() {
       const anos = calcularAnos(item.data, item.dias);
       const orc = ORCAMENTOS[item.orcamento] || ORCAMENTOS.intermediario;
 
-      let textoDias = `Faltam ${item.dias} dias`;
+      let conteudoDias = `Faltam ${item.dias} dias`;
       let classeDias = '';
       if (item.dias === 0) {
-        textoDias = '🎉 É hoje!';
+        conteudoDias = `${icone('cake')} É hoje!`;
         classeDias = 'hoje';
       } else if (item.dias === 1) {
-        textoDias = 'Amanhã!';
+        conteudoDias = 'Amanhã!';
         classeDias = 'breve';
       } else if (item.dias <= 7) {
         classeDias = 'breve';
@@ -737,12 +742,12 @@ function renderizarLista() {
       const tagsPers = item.personalidades
         .map((p) => {
           const perfil = SUGESTOES[p];
-          return perfil ? `<span class="tag-pill">${perfil.emoji} ${escaparHTML(perfil.label)}</span>` : '';
+          return perfil ? `<span class="tag-pill">${icone(perfil.icone)} ${escaparHTML(perfil.label)}</span>` : '';
         })
         .join('');
 
       const badgesPlano = resumoPlano(item)
-        .map((txt) => `<span class="tag-pill tag-progresso">${escaparHTML(txt)}</span>`)
+        .map((b) => `<span class="tag-pill tag-progresso">${icone(b.icone)} ${escaparHTML(b.texto)}</span>`)
         .join('');
 
       return `
@@ -752,39 +757,39 @@ function renderizarLista() {
               <div class="item-nome">${escaparHTML(item.nome)}</div>
               <div class="item-tipo">${escaparHTML(item.tipo)}${escaparHTML(relTexto)}</div>
             </div>
-            <span class="badge-dias ${classeDias}">${textoDias}</span>
+            <span class="badge-dias ${classeDias}">${conteudoDias}</span>
           </div>
 
           <div class="tags-lista">
             ${tagsPers}
-            <span class="tag-pill tag-orcamento">${orc.emoji} ${escaparHTML(orc.label)}</span>
+            <span class="tag-pill tag-orcamento">${icone(orc.icone)} ${escaparHTML(orc.label)}</span>
             ${badgesPlano}
           </div>
 
           <div class="item-info">
-            <div>📅 ${formatarDataCurta(item.data)}${infoAnos}</div>
-            ${item.cidade ? `<div>📍 ${escaparHTML(item.cidade)}</div>` : ''}
+            <div class="item-info-linha">${icone('calendar')} <span>${formatarDataCurta(item.data)}${infoAnos}</span></div>
+            ${item.cidade ? `<div class="item-info-linha">${icone('map-pin')} <span>${escaparHTML(item.cidade)}</span></div>` : ''}
             ${item.obs ? `<div class="item-obs">"${escaparHTML(item.obs)}"</div>` : ''}
           </div>
 
           <div class="item-acoes">
             <button class="btn-sugestoes" type="button" data-acao="sugestoes" data-id="${escaparHTML(item.id)}">
-              ✨ Sugestões
+              ${icone('sparkles')} Sugestões
             </button>
             <button class="btn-acao-menor" type="button" data-acao="plano" data-id="${escaparHTML(item.id)}" title="Checklist e presentes já dados">
-              📋 Plano
+              ${icone('clipboard')} Plano
             </button>
-            <button class="btn-acao-menor btn-acao-whats" type="button" data-acao="whatsapp" data-id="${escaparHTML(item.id)}" title="Gerar mensagem para WhatsApp">
-              💬
+            <button class="btn-acao-menor btn-acao-whats" type="button" data-acao="whatsapp" data-id="${escaparHTML(item.id)}" title="Gerar mensagem para WhatsApp" aria-label="Gerar mensagem para WhatsApp">
+              ${icone('message')}
             </button>
-            <button class="btn-acao-menor" type="button" data-acao="editar" data-id="${escaparHTML(item.id)}" title="Editar lembrete">
-              ✏️
+            <button class="btn-acao-menor" type="button" data-acao="editar" data-id="${escaparHTML(item.id)}" title="Editar lembrete" aria-label="Editar lembrete">
+              ${icone('edit')}
             </button>
-            <button class="btn-acao-menor" type="button" data-acao="ics" data-id="${escaparHTML(item.id)}" title="Adicionar ao Google Agenda / Celular">
-              📆
+            <button class="btn-acao-menor" type="button" data-acao="ics" data-id="${escaparHTML(item.id)}" title="Adicionar ao Google Agenda / Celular" aria-label="Adicionar à agenda">
+              ${icone('calendar-plus')}
             </button>
-            <button class="btn-acao-menor btn-excluir" type="button" data-acao="excluir" data-id="${escaparHTML(item.id)}" title="Excluir lembrete">
-              🗑️
+            <button class="btn-acao-menor btn-excluir" type="button" data-acao="excluir" data-id="${escaparHTML(item.id)}" title="Excluir lembrete" aria-label="Excluir lembrete">
+              ${icone('trash')}
             </button>
           </div>
         </article>
@@ -877,7 +882,7 @@ function renderizarDetalhesDia() {
     feriados.length > 0
       ? `<div class="cal-feriados-dia">
           ${feriados
-            .map((f) => `<span class="feriado-badge">🇧🇷 ${escaparHTML(f.nome)} (${escaparHTML(f.tipo)})</span>`)
+            .map((f) => `<span class="feriado-badge">${icone('flag')} ${escaparHTML(f.nome)} (${escaparHTML(f.tipo)})</span>`)
             .join('')}
         </div>`
       : '';
@@ -887,7 +892,7 @@ function renderizarDetalhesDia() {
       <div class="cal-detalhes-topo">
         <h4>${escaparHTML(dataFormatada)}</h4>
         <button type="button" class="btn-acao-menor" data-acao="nova-data" data-iso="${iso}">
-          + Adicionar data neste dia
+          ${icone('plus')} Adicionar data neste dia
         </button>
       </div>
       ${feriadosHTML}
@@ -900,7 +905,7 @@ function renderizarDetalhesDia() {
     <div class="cal-detalhes-topo">
       <h4>${escaparHTML(dataFormatada)} (${eventos.length})</h4>
       <button type="button" class="btn-acao-menor" data-acao="nova-data" data-iso="${iso}">
-        + Nova data aqui
+        ${icone('plus')} Nova data aqui
       </button>
     </div>
     ${feriadosHTML}
@@ -908,23 +913,44 @@ function renderizarDetalhesDia() {
       ${eventos
         .map((item) => {
           const orc = ORCAMENTOS[item.orcamento] || ORCAMENTOS.intermediario;
-          const perfis = item.personalidades
-            .map((p) => (SUGESTOES[p] ? `${SUGESTOES[p].emoji} ${SUGESTOES[p].label}` : ''))
+          const perfisHTML = item.personalidades
+            .map((p) => {
+              const perfil = SUGESTOES[p];
+              return perfil
+                ? `<span class="inline-ico">${icone(perfil.icone)} ${escaparHTML(perfil.label)}</span>`
+                : '';
+            })
             .filter(Boolean)
-            .join(' • ');
+            .join('<span>•</span>');
           return `
             <div class="cal-item-dia">
               <div>
                 <strong>${escaparHTML(item.nome)}</strong> — ${escaparHTML(item.tipo)}
-                <div class="item-tipo">${escaparHTML(perfis)} | ${orc.emoji} ${escaparHTML(orc.label)}</div>
+                <div class="item-tipo item-sub-meta">
+                  ${perfisHTML}
+                  <span>|</span>
+                  <span class="inline-ico">${icone(orc.icone)} ${escaparHTML(orc.label)}</span>
+                </div>
               </div>
               <div class="cal-item-dia-acoes">
-                <button class="btn-sugestoes" type="button" data-acao="sugestoes" data-id="${escaparHTML(item.id)}">✨ Sugestões</button>
-                <button class="btn-acao-menor" type="button" data-acao="plano" data-id="${escaparHTML(item.id)}" title="Checklist e histórico">📋</button>
-                <button class="btn-acao-menor btn-acao-whats" type="button" data-acao="whatsapp" data-id="${escaparHTML(item.id)}" title="WhatsApp">💬</button>
-                <button class="btn-acao-menor" type="button" data-acao="editar" data-id="${escaparHTML(item.id)}" title="Editar">✏️</button>
-                <button class="btn-acao-menor" type="button" data-acao="ics" data-id="${escaparHTML(item.id)}" title="Agenda">📆</button>
-                <button class="btn-acao-menor btn-excluir" type="button" data-acao="excluir" data-id="${escaparHTML(item.id)}" title="Excluir">🗑️</button>
+                <button class="btn-sugestoes" type="button" data-acao="sugestoes" data-id="${escaparHTML(item.id)}">
+                  ${icone('sparkles')} Sugestões
+                </button>
+                <button class="btn-acao-menor" type="button" data-acao="plano" data-id="${escaparHTML(item.id)}" title="Checklist e histórico" aria-label="Checklist e histórico">
+                  ${icone('clipboard')}
+                </button>
+                <button class="btn-acao-menor btn-acao-whats" type="button" data-acao="whatsapp" data-id="${escaparHTML(item.id)}" title="WhatsApp" aria-label="Mensagem no WhatsApp">
+                  ${icone('message')}
+                </button>
+                <button class="btn-acao-menor" type="button" data-acao="editar" data-id="${escaparHTML(item.id)}" title="Editar" aria-label="Editar">
+                  ${icone('edit')}
+                </button>
+                <button class="btn-acao-menor" type="button" data-acao="ics" data-id="${escaparHTML(item.id)}" title="Agenda" aria-label="Adicionar à agenda">
+                  ${icone('calendar-plus')}
+                </button>
+                <button class="btn-acao-menor btn-excluir" type="button" data-acao="excluir" data-id="${escaparHTML(item.id)}" title="Excluir" aria-label="Excluir">
+                  ${icone('trash')}
+                </button>
               </div>
             </div>
           `;
@@ -956,14 +982,19 @@ function trocarVista(vista) {
 function abrirModal(item) {
   itemAtivoModal = item;
   const orc = ORCAMENTOS[item.orcamento] || ORCAMENTOS.intermediario;
-  const labels = item.personalidades
-    .map((p) => (SUGESTOES[p] ? `${SUGESTOES[p].emoji} ${SUGESTOES[p].label}` : ''))
+  const perfisHTML = item.personalidades
+    .map((p) => {
+      const perfil = SUGESTOES[p];
+      return perfil
+        ? `<span class="inline-ico">${icone(perfil.icone)} ${escaparHTML(perfil.label)}</span>`
+        : '';
+    })
     .filter(Boolean)
-    .join(' + ');
-  const cidadeTexto = item.cidade ? ` • Destino: ${item.cidade}` : '';
+    .join('<span>+</span>');
+  const cidadeHTML = item.cidade ? `<span>•</span><span>Destino: ${escaparHTML(item.cidade)}</span>` : '';
 
   modalTitulo.textContent = `Sugestões para ${item.nome}`;
-  modalSubtitulo.textContent = `${labels} • ${orc.emoji} ${orc.label}${cidadeTexto}`;
+  modalSubtitulo.innerHTML = `${perfisHTML}<span>•</span><span class="inline-ico">${icone(orc.icone)} ${escaparHTML(orc.label)}</span>${cidadeHTML}`;
   abaAtiva = 'presentes';
   orcamentoModal = item.orcamento;
   renderizarAbaModal();
@@ -998,8 +1029,10 @@ function renderizarAbaModal() {
       ideias.forEach((texto) => {
         itensSugestao.push({
           texto,
-          perfilLabel: `${perfil.emoji} ${perfil.label}`,
-          orcLabel: `${ORCAMENTOS[chaveOrc].emoji} ${ORCAMENTOS[chaveOrc].label}`
+          perfilIcone: perfil.icone,
+          perfilLabel: perfil.label,
+          orcIcone: ORCAMENTOS[chaveOrc].icone,
+          orcLabel: ORCAMENTOS[chaveOrc].label
         });
       });
     });
@@ -1020,8 +1053,9 @@ function renderizarAbaModal() {
       .join(' ');
     const query = `${termosHotel} ${termoOrc} ${cidade ? `em ${cidade}` : ''}`.trim();
     links.push({
+      icone: 'search',
       href: `https://www.google.com/search?q=${encodeURIComponent(query)}`,
-      label: `🔎 Buscar hotéis${cidade ? ` em ${cidade}` : ''}`
+      label: `Buscar hotéis${cidade ? ` em ${cidade}` : ''}`
     });
   } else if (abaAtiva === 'turismo') {
     const termosTur = itemAtivoModal.personalidades
@@ -1030,14 +1064,16 @@ function renderizarAbaModal() {
       .join(' ');
     const query = `${termosTur} ${cidade ? `em ${cidade}` : ''}`.trim();
     links.push({
+      icone: 'map',
       href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`,
-      label: `🗺️ Ver no Google Maps${cidade ? ` (${cidade})` : ''}`
+      label: `Ver no Google Maps${cidade ? ` (${cidade})` : ''}`
     });
   } else if (abaAtiva === 'presentes') {
     const query = `ideias de presente ${nomesPerfis} ${termoOrc}`.trim();
     links.push({
+      icone: 'shopping-bag',
       href: `https://www.google.com/search?q=${encodeURIComponent(query)}`,
-      label: '🛍️ Buscar opções de presentes'
+      label: 'Buscar opções de presentes'
     });
   } else if (abaAtiva === 'passeios') {
     const query = cidade
@@ -1047,8 +1083,9 @@ function renderizarAbaModal() {
       ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
       : `https://www.google.com/search?q=${encodeURIComponent(query)}`;
     links.push({
+      icone: cidade ? 'map-pin' : 'search',
       href: url,
-      label: cidade ? `📍 Explorar passeios em ${cidade}` : '🔎 Buscar ideias de passeios'
+      label: cidade ? `Explorar passeios em ${cidade}` : 'Buscar ideias de passeios'
     });
   }
 
@@ -1067,8 +1104,8 @@ function renderizarAbaModal() {
         <li class="sugestao-item">
           <div class="sugestao-corpo">
             <div class="sugestao-badges">
-              <span class="badge-mini">${escaparHTML(s.perfilLabel)}</span>
-              <span class="badge-mini badge-mini-orc">${escaparHTML(s.orcLabel)}</span>
+              <span class="badge-mini">${icone(s.perfilIcone)} ${escaparHTML(s.perfilLabel)}</span>
+              <span class="badge-mini badge-mini-orc">${icone(s.orcIcone)} ${escaparHTML(s.orcLabel)}</span>
             </div>
             <span>${escaparHTML(s.texto)}</span>
           </div>
@@ -1079,7 +1116,7 @@ function renderizarAbaModal() {
             data-texto="${escaparHTML(`${prefixoPlano}: ${s.texto}`)}"
             title="Adicionar ao checklist desta pessoa"
           >
-            + Checklist
+            ${icone('plus')} Checklist
           </button>
         </li>
       `
@@ -1090,7 +1127,7 @@ function renderizarAbaModal() {
       ${links
         .map(
           (l) =>
-            `<a class="link-busca" href="${l.href}" target="_blank" rel="noopener noreferrer">${escaparHTML(l.label)}</a>`
+            `<a class="link-busca" href="${l.href}" target="_blank" rel="noopener noreferrer">${icone(l.icone)} ${escaparHTML(l.label)}</a>`
         )
         .join('')}
     </div>
@@ -1169,8 +1206,8 @@ function renderizarPlano() {
         ? `
           <div class="plano-vazio">
             <p>Nenhuma tarefa ainda. Adicione algo acima ou crie um checklist rápido:</p>
-            <button type="button" class="btn-acao-menor" data-acao-plano="gerar-padrao" style="margin-top:10px">
-              ⚡ Criar checklist padrão
+            <button type="button" class="btn-acao-menor btn-gerar-padrao" data-acao-plano="gerar-padrao">
+              ${icone('zap')} Criar checklist padrão
             </button>
           </div>
         `
@@ -1184,7 +1221,9 @@ function renderizarPlano() {
                   <input type="checkbox" data-check-id="${escaparHTML(t.id)}" ${t.feito ? 'checked' : ''}>
                   <span class="checklist-texto">${escaparHTML(t.texto)}</span>
                 </label>
-                <button type="button" class="btn-remover-mini" data-acao-plano="rem-check" data-check-id="${escaparHTML(t.id)}" title="Remover tarefa">✕</button>
+                <button type="button" class="btn-remover-mini" data-acao-plano="rem-check" data-check-id="${escaparHTML(t.id)}" title="Remover tarefa" aria-label="Remover tarefa">
+                  ${icone('x')}
+                </button>
               </li>
             `
               )
@@ -1195,7 +1234,7 @@ function renderizarPlano() {
     planoConteudo.innerHTML = `
       <form id="form-checklist" class="form-inline-plano">
         <input type="text" id="input-nova-tarefa" placeholder="Ex.: Comprar presente, reservar restaurante..." required>
-        <button type="submit" class="btn-principal btn-sem-margem">+ Adicionar</button>
+        <button type="submit" class="btn-principal btn-sem-margem">${icone('plus')} Adicionar</button>
       </form>
       ${barraHTML}
       ${listaHTML}
@@ -1216,7 +1255,9 @@ function renderizarPlano() {
                   <strong>${escaparHTML(h.item)}</strong>
                   ${h.nota ? `<span class="historico-nota">"${escaparHTML(h.nota)}"</span>` : ''}
                 </div>
-                <button type="button" class="btn-remover-mini" data-acao-plano="rem-hist" data-hist-id="${escaparHTML(h.id)}" title="Remover registro">✕</button>
+                <button type="button" class="btn-remover-mini" data-acao-plano="rem-hist" data-hist-id="${escaparHTML(h.id)}" title="Remover registro" aria-label="Remover registro">
+                  ${icone('x')}
+                </button>
               </li>
             `
               )
@@ -1231,7 +1272,7 @@ function renderizarPlano() {
           <input type="text" id="hist-item" placeholder="O que você deu? Ex.: Livro de receitas" required>
           <input type="text" id="hist-nota" class="hist-nota" placeholder="Reação / observação (opcional)">
         </div>
-        <button type="submit" class="btn-principal btn-sem-margem" style="margin-bottom:16px">+ Registrar presente</button>
+        <button type="submit" class="btn-principal btn-sem-margem btn-submit-hist">${icone('plus')} Registrar presente</button>
       </form>
       ${listaHTML}
     `;
@@ -1323,27 +1364,27 @@ function gerarMensagemWhatsApp(item, tom) {
 
   if (tipo === 'Namoro / Casamento') {
     return {
-      carinhosa: `Feliz mais um ano juntos, ${nome}! ❤️ Cada momento ao seu lado faz tudo valer a pena. Obrigado(a) pelo carinho, parceria e risadas. Que venham muitos outros capítulos incríveis para nós!`,
-      divertida: `Olha só, ${nome}, sobrevivemos a mais um ano juntos — e com louvor! 😂🎉 Feliz nossa data especial! Hoje a comemoração é obrigatória (e a sobremesa também)!`,
-      curta: `Feliz nosso dia, ${nome}! Te amo demais e obrigado(a) por tudo! ❤️`,
+      carinhosa: `Feliz mais um ano juntos, ${nome}! Cada momento ao seu lado faz tudo valer a pena. Obrigado(a) pelo carinho, parceria e risadas. Que venham muitos outros capítulos incríveis para nós!`,
+      divertida: `Olha só, ${nome}, sobrevivemos a mais um ano juntos — e com louvor! Feliz nossa data especial! Hoje a comemoração é obrigatória (e a sobremesa também)!`,
+      curta: `Feliz nosso dia, ${nome}! Te amo demais e obrigado(a) por tudo!`,
       respeitosa: `Feliz aniversário de união, ${nome}. Que este novo ciclo seja repleto de saúde, cumplicidade e boas conquistas para nós.`
     }[tom];
   }
 
   if (tipo === 'Amizade') {
     return {
-      carinhosa: `${nome}, passando para lembrar o quanto sua amizade faz diferença na minha vida! 💙 Obrigado(a) por estar sempre por perto. Feliz nosso dia especial!`,
-      divertida: `Atenção, ${nome}: hoje é oficialmente o dia de comemorar que você tem a sorte de me ter como amigo(a)! 😄🎉 Bora marcar algo logo!`,
-      curta: `Feliz dia especial, ${nome}! Valeu demais pela amizade de sempre! 🙌`,
+      carinhosa: `${nome}, passando para lembrar o quanto sua amizade faz diferença na minha vida! Obrigado(a) por estar sempre por perto. Feliz nosso dia especial!`,
+      divertida: `Atenção, ${nome}: hoje é oficialmente o dia de comemorar que você tem a sorte de me ter como amigo(a)! Bora marcar algo logo!`,
+      curta: `Feliz dia especial, ${nome}! Valeu demais pela amizade de sempre!`,
       respeitosa: `Olá, ${nome}! Passando para desejar um excelente dia e agradecer pela sua parceria e consideração.`
     }[tom];
   }
 
   if (tipo === 'Data Especial') {
     return {
-      carinhosa: `Oi, ${nome}! Hoje é um dia muito especial e eu não poderia deixar passar sem te desejar tudo de mais bonito, paz, saúde e alegria! ✨`,
-      divertida: `Dia especial na área, ${nome}! 🎉 Bora aproveitar bastante e celebrar do jeito que você merece!`,
-      curta: `Feliz data especial, ${nome}! Tudo de bom para você hoje e sempre! ✨`,
+      carinhosa: `Oi, ${nome}! Hoje é um dia muito especial e eu não poderia deixar passar sem te desejar tudo de mais bonito, paz, saúde e alegria!`,
+      divertida: `Dia especial na área, ${nome}! Bora aproveitar bastante e celebrar do jeito que você merece!`,
+      curta: `Feliz data especial, ${nome}! Tudo de bom para você hoje e sempre!`,
       respeitosa: `Olá, ${nome}! Desejo que esta data especial seja marcada por alegria, saúde e ótimos momentos.`
     }[tom];
   }
@@ -1351,499 +1392,9 @@ function gerarMensagemWhatsApp(item, tom) {
   // Aniversário (padrão)
   const extraAmor = ehAmor ? ' Te amo muito!' : '';
   return {
-    carinhosa: `Feliz aniversário, ${nome}! 🎉 Que este novo ciclo traga muita saúde, paz, sonhos realizados e momentos inesquecíveis.${extraAmor} Aproveite muito o seu dia!`,
-    divertida: `Parabéns, ${nome}!! 🎂🥳 Mais um ano de vida desbloqueado com sucesso! Que não falte bolo, risada boa e motivo para comemorar hoje!`,
-    curta: `Feliz aniversário, ${nome}! Muita saúde, alegria e sucesso no seu novo ciclo! 🎉${extraAmor}`,
+    carinhosa: `Feliz aniversário, ${nome}! Que este novo ciclo traga muita saúde, paz, sonhos realizados e momentos inesquecíveis.${extraAmor} Aproveite muito o seu dia!`,
+    divertida: `Parabéns, ${nome}! Mais um ano de vida desbloqueado com sucesso! Que não falte bolo, risada boa e motivo para comemorar hoje!`,
+    curta: `Feliz aniversário, ${nome}! Muita saúde, alegria e sucesso no seu novo ciclo!${extraAmor}`,
     respeitosa: `Parabéns pelo seu aniversário, ${nome}! Desejo muita saúde, realizações e sucesso neste novo ano de vida.`
   }[tom];
-}
-
-function atualizarLinkWhatsApp() {
-  if (!itemAtivoWhats) return;
-  const texto = whatsTexto.value;
-  let digitos = String(itemAtivoWhats.whatsapp || '').replace(/\D/g, '');
-
-  if (digitos.length === 10 || digitos.length === 11) {
-    digitos = `55${digitos}`;
-  }
-
-  const base = digitos.length >= 12 ? `https://wa.me/${digitos}` : 'https://wa.me/';
-  whatsAbrir.href = `${base}?text=${encodeURIComponent(texto)}`;
-
-  if (digitos.length >= 12) {
-    whatsDicaTel.textContent = `Enviará direto para o número cadastrado (${itemAtivoWhats.whatsapp}).`;
-  } else {
-    whatsDicaTel.textContent = 'Sem número cadastrado: o WhatsApp vai abrir para você escolher o contato na hora. Você pode adicionar o telefone clicando em ✏️ Editar.';
-  }
-}
-
-function abrirModalWhatsApp(item) {
-  itemAtivoWhats = item;
-  tomWhatsAtivo = 'carinhosa';
-  whatsTitulo.textContent = `Mensagem para ${item.nome}`;
-  whatsSubtitulo.textContent = `${item.tipo}${RELACOES[item.relacao] ? ` • ${RELACOES[item.relacao]}` : ''}`;
-
-  chipsTom.forEach((c) => c.classList.toggle('ativo', c.dataset.tom === tomWhatsAtivo));
-  whatsTexto.value = gerarMensagemWhatsApp(item, tomWhatsAtivo);
-  atualizarLinkWhatsApp();
-  modalWhats.classList.remove('escondido');
-}
-
-function fecharModalWhatsApp() {
-  modalWhats.classList.add('escondido');
-  itemAtivoWhats = null;
-}
-
-chipsTom.forEach((chip) => {
-  chip.addEventListener('click', () => {
-    if (!itemAtivoWhats) return;
-    tomWhatsAtivo = chip.dataset.tom;
-    chipsTom.forEach((c) => c.classList.toggle('ativo', c.dataset.tom === tomWhatsAtivo));
-    whatsTexto.value = gerarMensagemWhatsApp(itemAtivoWhats, tomWhatsAtivo);
-    atualizarLinkWhatsApp();
-  });
-});
-
-whatsTexto.addEventListener('input', atualizarLinkWhatsApp);
-
-whatsCopiar.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(whatsTexto.value);
-    mostrarToast('Mensagem copiada!');
-  } catch {
-    whatsTexto.select();
-    document.execCommand('copy');
-    mostrarToast('Mensagem copiada!');
-  }
-});
-
-// --- Ações em cards (Lista e Calendário) ---
-function executarAcaoItem(acao, id, iso) {
-  if (acao === 'nova-data' && iso) {
-    sairModoEdicao();
-    document.getElementById('data').value = iso;
-    secaoForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    document.getElementById('nome').focus();
-    mostrarToast('Data preenchida no formulário acima!');
-    return;
-  }
-
-  const item = lembretes.find((i) => i.id === id);
-  if (!item) return;
-
-  if (acao === 'sugestoes') {
-    abrirModal(item);
-  } else if (acao === 'plano') {
-    abrirModalPlano(item);
-  } else if (acao === 'whatsapp') {
-    abrirModalWhatsApp(item);
-  } else if (acao === 'editar') {
-    entrarModoEdicao(item);
-  } else if (acao === 'ics') {
-    exportarICS(item);
-  } else if (acao === 'excluir') {
-    if (confirm(`Remover o lembrete de "${item.nome}"?`)) {
-      lembretes = lembretes.filter((i) => i.id !== id);
-      if (idEmEdicao === id) sairModoEdicao();
-      salvarLembretes();
-      renderizarTudo();
-      mostrarToast('Lembrete removido.');
-    }
-  }
-}
-
-// --- Exportar para Google Agenda / Celular (.ics) ---
-function escaparICS(texto) {
-  return String(texto || '')
-    .replace(/\\/g, '\\\\')
-    .replace(/\n/g, '\\n')
-    .replace(/;/g, '\\;')
-    .replace(/,/g, '\\,');
-}
-
-function exportarICS(item) {
-  const [, mes, dia] = item.data.split('-').map(Number);
-  const hoje = new Date();
-  const hojeZero = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
-  let anoAlvo = hoje.getFullYear();
-
-  let alvo = new Date(anoAlvo, mes - 1, dia);
-  if (mes === 2 && dia === 29 && alvo.getMonth() !== 1) {
-    alvo = new Date(anoAlvo, 1, 28);
-  }
-  if (alvo < hojeZero) {
-    anoAlvo++;
-    alvo = new Date(anoAlvo, mes - 1, dia);
-    if (mes === 2 && dia === 29 && alvo.getMonth() !== 1) {
-      alvo = new Date(anoAlvo, 1, 28);
-    }
-  }
-
-  const dtStart = `${alvo.getFullYear()}${String(alvo.getMonth() + 1).padStart(2, '0')}${String(alvo.getDate()).padStart(2, '0')}`;
-  const fimObj = new Date(alvo.getFullYear(), alvo.getMonth(), alvo.getDate() + 1);
-  const dtEnd = `${fimObj.getFullYear()}${String(fimObj.getMonth() + 1).padStart(2, '0')}${String(fimObj.getDate()).padStart(2, '0')}`;
-
-  const perfis = item.personalidades
-    .map((p) => SUGESTOES[p]?.label || '')
-    .filter(Boolean)
-    .join(', ');
-  const orc = ORCAMENTOS[item.orcamento]?.label || 'Intermediário';
-
-  const linhas = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//LembraI//PT-BR',
-    'BEGIN:VEVENT',
-    `UID:${item.id}@lembrai`,
-    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
-    `DTSTART;VALUE=DATE:${dtStart}`,
-    `DTEND;VALUE=DATE:${dtEnd}`,
-    `SUMMARY:${escaparICS(`${item.tipo}: ${item.nome}`)}`,
-    `DESCRIPTION:${escaparICS(`Personalidades: ${perfis} | Orçamento: ${orc}${item.cidade ? ` | Cidade: ${item.cidade}` : ''}${item.obs ? ` | Obs: ${item.obs}` : ''}`)}`,
-    'RRULE:FREQ=YEARLY',
-    'BEGIN:VALARM',
-    'TRIGGER:-P3D',
-    'ACTION:DISPLAY',
-    `DESCRIPTION:${escaparICS(`Faltam 3 dias para ${item.tipo} de ${item.nome}!`)}`,
-    'END:VALARM',
-    'END:VEVENT',
-    'END:VCALENDAR'
-  ].join('\r\n');
-
-  const blob = new Blob([linhas], { type: 'text/calendar;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `lembrete-${item.nome.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-  mostrarToast('Arquivo .ics baixado para o calendário!');
-}
-
-// --- Backup JSON (Exportar / Importar) ---
-function exportarBackup() {
-  const payload = {
-    versao: 3,
-    exportadoEm: new Date().toISOString(),
-    lembretes
-  };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `backup-lembrai-${formatarISOLocal(new Date())}.json`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-  mostrarToast(`Backup exportado com ${lembretes.length} data(s)!`);
-}
-
-function fecharModalBackup() {
-  modalBackup.classList.add('escondido');
-  backupPendente = null;
-}
-
-btnExportar.addEventListener('click', exportarBackup);
-btnImportar.addEventListener('click', () => inputImportar.click());
-
-inputImportar.addEventListener('change', (e) => {
-  const arquivo = e.target.files?.[0];
-  inputImportar.value = '';
-  if (!arquivo) return;
-
-  const leitor = new FileReader();
-  leitor.onload = () => {
-    try {
-      const parsed = JSON.parse(String(leitor.result));
-      const bruto = Array.isArray(parsed) ? parsed : parsed?.lembretes;
-      if (!Array.isArray(bruto)) {
-        mostrarToast('Arquivo inválido: não contém uma lista de lembretes.');
-        return;
-      }
-
-      const validos = bruto.map(normalizarItem).filter(Boolean);
-      if (validos.length === 0) {
-        mostrarToast('Nenhum lembrete válido encontrado nesse arquivo.');
-        return;
-      }
-
-      if (lembretes.length === 0) {
-        lembretes = validos;
-        salvarLembretes();
-        renderizarTudo();
-        mostrarToast(`${validos.length} data(s) importada(s)!`);
-        return;
-      }
-
-      backupPendente = validos;
-      backupResumo.textContent = `O arquivo tem ${validos.length} lembrete(s) válido(s). Você já tem ${lembretes.length} salvo(s) neste navegador. O que prefere fazer?`;
-      modalBackup.classList.remove('escondido');
-    } catch {
-      mostrarToast('Não foi possível ler o arquivo JSON.');
-    }
-  };
-  leitor.readAsText(arquivo, 'UTF-8');
-});
-
-backupMesclar.addEventListener('click', () => {
-  if (!backupPendente) return;
-  const mapaExistentes = new Set(
-    lembretes.map((i) => `${i.nome.toLowerCase()}|${i.data}|${i.tipo.toLowerCase()}`)
-  );
-  let adicionados = 0;
-
-  backupPendente.forEach((item) => {
-    const chave = `${item.nome.toLowerCase()}|${item.data}|${item.tipo.toLowerCase()}`;
-    if (!lembretes.some((ex) => ex.id === item.id) && !mapaExistentes.has(chave)) {
-      lembretes.push(item);
-      mapaExistentes.add(chave);
-      adicionados++;
-    }
-  });
-
-  salvarLembretes();
-  renderizarTudo();
-  fecharModalBackup();
-  mostrarToast(`${adicionados} novo(s) lembrete(s) mesclado(s)!`);
-});
-
-backupSubstituir.addEventListener('click', () => {
-  if (!backupPendente) return;
-  const total = backupPendente.length;
-  lembretes = backupPendente;
-  sairModoEdicao();
-  salvarLembretes();
-  renderizarTudo();
-  fecharModalBackup();
-  mostrarToast(`Dados substituídos: ${total} lembrete(s) restaurado(s)!`);
-});
-
-backupCancelar.addEventListener('click', fecharModalBackup);
-backupFechar.addEventListener('click', fecharModalBackup);
-modalBackup.addEventListener('click', (e) => {
-  if (e.target === modalBackup) fecharModalBackup();
-});
-
-// --- Notificações do navegador ---
-function dispararNotificacaoProximos() {
-  if (!('Notification' in window) || Notification.permission !== 'granted') return;
-  const avisos = lembretes
-    .map((item) => ({ item, dias: diasAteProximo(item.data) }))
-    .filter((x) => x.dias <= 3)
-    .sort((a, b) => a.dias - b.dias);
-
-  if (avisos.length === 0) return;
-
-  const proximo = avisos[0];
-  const msg =
-    proximo.dias === 0
-      ? `Hoje é ${proximo.item.tipo} de ${proximo.item.nome}!`
-      : `Faltam ${proximo.dias} dia(s) para ${proximo.item.tipo} de ${proximo.item.nome}.`;
-
-  new Notification('LembraÍ 🎉', { body: msg });
-}
-
-btnNotificacao.addEventListener('click', async () => {
-  if (!('Notification' in window)) {
-    mostrarToast('Navegador sem suporte a notificações. Use o botão de Agenda.');
-    return;
-  }
-
-  const permissao = await Notification.requestPermission();
-  if (permissao === 'granted') {
-    btnNotificacao.textContent = '🔔 Alertas ativos';
-    new Notification('LembraÍ ativado!', {
-      body: 'Você será avisado aqui quando houver datas nos próximos 3 dias.'
-    });
-    dispararNotificacaoProximos();
-  } else {
-    mostrarToast('Permissão negada. Use o botão 📆 nos cards para alarmes reais.');
-  }
-});
-
-// --- Eventos gerais ---
-checkboxesPers.forEach((cb) => {
-  cb.addEventListener('change', () => {
-    if (obterPersonalidadesMarcadas().length > 0) {
-      erroPersonalidade.classList.add('escondido');
-    }
-  });
-});
-
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const personalidades = obterPersonalidadesMarcadas();
-  if (personalidades.length === 0) {
-    erroPersonalidade.classList.remove('escondido');
-    return;
-  }
-
-  const existente = idEmEdicao ? lembretes.find((i) => i.id === idEmEdicao) : null;
-
-  const dados = {
-    id: idEmEdicao || gerarId(),
-    nome: document.getElementById('nome').value.trim(),
-    tipo: document.getElementById('tipo').value,
-    data: document.getElementById('data').value,
-    relacao: document.getElementById('relacao').value,
-    personalidades,
-    orcamento: document.getElementById('orcamento').value,
-    whatsapp: document.getElementById('whatsapp').value.trim(),
-    cidade: document.getElementById('cidade').value.trim(),
-    obs: document.getElementById('obs').value.trim(),
-    checklist: existente ? existente.checklist : [],
-    historicoPresentes: existente ? existente.historicoPresentes : []
-  };
-
-  if (!dados.nome || !dataISOValida(dados.data)) return;
-
-  if (idEmEdicao) {
-    const idx = lembretes.findIndex((i) => i.id === idEmEdicao);
-    if (idx !== -1) lembretes[idx] = dados;
-    mostrarToast(`"${dados.nome}" atualizado com sucesso!`);
-  } else {
-    lembretes.push(dados);
-    mostrarToast(`"${dados.nome}" salvo!`);
-  }
-
-  salvarLembretes();
-  sairModoEdicao();
-  renderizarTudo();
-});
-
-btnCancelarEdicao.addEventListener('click', sairModoEdicao);
-
-listaEl.addEventListener('click', (e) => {
-  const btn = e.target.closest('button[data-acao]');
-  if (!btn) return;
-  executarAcaoItem(btn.dataset.acao, btn.dataset.id, btn.dataset.iso);
-});
-
-calDetalhesDia.addEventListener('click', (e) => {
-  const btn = e.target.closest('button[data-acao]');
-  if (!btn) return;
-  executarAcaoItem(btn.dataset.acao, btn.dataset.id, btn.dataset.iso);
-});
-
-calGrade.addEventListener('click', (e) => {
-  const celula = e.target.closest('button[data-dia]');
-  if (!celula) return;
-  diaSelecionado = {
-    ano: calAnoAtual,
-    mes: calMesAtual,
-    dia: Number(celula.dataset.dia)
-  };
-  renderizarCalendario();
-});
-
-calAnterior.addEventListener('click', () => {
-  calMesAtual--;
-  if (calMesAtual < 0) {
-    calMesAtual = 11;
-    calAnoAtual--;
-  }
-  diaSelecionado = null;
-  renderizarCalendario();
-});
-
-calProximo.addEventListener('click', () => {
-  calMesAtual++;
-  if (calMesAtual > 11) {
-    calMesAtual = 0;
-    calAnoAtual++;
-  }
-  diaSelecionado = null;
-  renderizarCalendario();
-});
-
-calHoje.addEventListener('click', () => {
-  const h = new Date();
-  calAnoAtual = h.getFullYear();
-  calMesAtual = h.getMonth();
-  diaSelecionado = { ano: calAnoAtual, mes: calMesAtual, dia: h.getDate() };
-  renderizarCalendario();
-});
-
-toggleFeriados.checked = mostrarFeriados;
-toggleFeriados.addEventListener('change', () => {
-  mostrarFeriados = toggleFeriados.checked;
-  localStorage.setItem(CHAVE_FERIADOS, String(mostrarFeriados));
-  renderizarCalendario();
-});
-
-btnVistaLista.addEventListener('click', () => trocarVista('lista'));
-btnVistaCalendario.addEventListener('click', () => trocarVista('calendario'));
-
-[buscaEl, filtroPeriodoEl, filtroPersEl, filtroOrcEl].forEach((el) => {
-  el.addEventListener('input', renderizarLista);
-  el.addEventListener('change', renderizarLista);
-});
-
-abaSugBotoes.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    abaAtiva = btn.dataset.aba;
-    renderizarAbaModal();
-  });
-});
-
-orcamentoChips.forEach((chip) => {
-  chip.addEventListener('click', () => {
-    orcamentoModal = chip.dataset.orcamento;
-    renderizarAbaModal();
-  });
-});
-
-abaPlanoBotoes.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    abaPlanoAtiva = btn.dataset.abaPlano;
-    renderizarPlano();
-  });
-});
-
-modalFechar.addEventListener('click', fecharModal);
-modal.addEventListener('click', (e) => {
-  if (e.target === modal) fecharModal();
-});
-
-planoFechar.addEventListener('click', fecharModalPlano);
-modalPlano.addEventListener('click', (e) => {
-  if (e.target === modalPlano) fecharModalPlano();
-});
-
-whatsFechar.addEventListener('click', fecharModalWhatsApp);
-modalWhats.addEventListener('click', (e) => {
-  if (e.target === modalWhats) fecharModalWhatsApp();
-});
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    if (!modal.classList.contains('escondido')) fecharModal();
-    if (!modalPlano.classList.contains('escondido')) fecharModalPlano();
-    if (!modalWhats.classList.contains('escondido')) fecharModalWhatsApp();
-    if (!modalBackup.classList.contains('escondido')) fecharModalBackup();
-  }
-});
-
-// --- Modo escuro persistente ---
-function aplicarTemaSalvo() {
-  const escuro = localStorage.getItem(CHAVE_TEMA) === 'true';
-  document.body.classList.toggle('escuro', escuro);
-  btnTema.textContent = escuro ? '☀️ Modo claro' : '🌙 Modo escuro';
-}
-
-btnTema.addEventListener('click', () => {
-  const ativado = document.body.classList.toggle('escuro');
-  localStorage.setItem(CHAVE_TEMA, String(ativado));
-  btnTema.textContent = ativado ? '☀️ Modo claro' : '🌙 Modo escuro';
-});
-
-// Inicialização
-aplicarTemaSalvo();
-renderizarTudo();
-if ('Notification' in window && Notification.permission === 'granted') {
-  btnNotificacao.textContent = '🔔 Alertas ativos';
-  dispararNotificacaoProximos();
 }

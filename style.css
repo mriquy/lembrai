@@ -61,6 +61,34 @@ body {
   transition: background-color 0.25s, color 0.25s;
 }
 
+/* Ícones SVG */
+.svg-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ico {
+  width: 1.05em;
+  height: 1.05em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: inline-block;
+  vertical-align: -0.15em;
+}
+
+.ico-logo {
+  width: 1.08em;
+  height: 1.08em;
+  stroke-width: 2.1;
+}
+
 /* Cabeçalho */
 header {
   background: linear-gradient(135deg, var(--primary), var(--accent));
@@ -81,6 +109,9 @@ header {
 header h1 {
   font-size: 1.8rem;
   font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .subtitulo-header {
@@ -111,6 +142,10 @@ button:active {
 }
 
 .btn-principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   background-color: var(--primary);
   color: #fff;
   padding: 12px 22px;
@@ -125,6 +160,10 @@ button:active {
 }
 
 .btn-perigo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   background-color: var(--danger-bg);
   color: var(--danger);
   border: 1px solid var(--danger);
@@ -136,6 +175,10 @@ button:active {
 }
 
 .btn-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   background-color: rgba(255, 255, 255, 0.18);
   color: #fff;
   padding: 8px 13px;
@@ -187,7 +230,9 @@ main {
 }
 
 .banner strong {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 7px;
   margin-bottom: 3px;
 }
 
@@ -338,6 +383,10 @@ textarea:focus {
 }
 
 .btn-vista {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   background: transparent;
   color: var(--muted);
   padding: 7px 14px;
@@ -403,7 +452,24 @@ textarea:focus {
   color: var(--muted);
 }
 
+.item-sub-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.inline-ico {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .badge-dias {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 0.76rem;
   font-weight: 700;
   padding: 4px 10px;
@@ -430,6 +496,9 @@ textarea:focus {
 }
 
 .tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 0.74rem;
   font-weight: 500;
   padding: 3px 9px;
@@ -460,6 +529,12 @@ textarea:focus {
   gap: 4px;
 }
 
+.item-info-linha {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .item-obs {
   font-size: 0.81rem;
   color: var(--muted);
@@ -475,6 +550,10 @@ textarea:focus {
 }
 
 .btn-sugestoes {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   flex: 1 1 112px;
   background-color: var(--primary);
   color: #fff;
@@ -487,6 +566,10 @@ textarea:focus {
 }
 
 .btn-acao-menor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   background-color: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
@@ -712,6 +795,9 @@ textarea:focus {
 }
 
 .feriado-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   background-color: var(--holiday-bg);
   color: var(--holiday-text);
   border-radius: 8px;
@@ -793,6 +879,10 @@ textarea:focus {
 }
 
 .modal-subtitulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
   font-size: 0.87rem;
   color: var(--muted);
   margin-top: 4px;
@@ -809,6 +899,10 @@ textarea:focus {
 }
 
 .aba-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   background-color: var(--surface-alt);
   color: var(--text);
   border: 1px solid var(--border);
@@ -832,6 +926,10 @@ textarea:focus {
 
 .chip-orcamento,
 .chip-tom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   background-color: var(--surface-alt);
   color: var(--muted);
   border: 1px solid var(--border);
@@ -886,6 +984,9 @@ textarea:focus {
 }
 
 .badge-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 0.71rem;
   font-weight: 600;
   padding: 2px 8px;
@@ -900,6 +1001,9 @@ textarea:focus {
 }
 
 .btn-mini-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   background-color: var(--surface);
   color: var(--primary);
   border: 1px solid var(--border);
@@ -921,7 +1025,9 @@ textarea:focus {
 }
 
 .link-busca {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   background-color: var(--ok-bg);
   color: var(--ok);
   text-decoration: none;
@@ -962,6 +1068,14 @@ textarea:focus {
   border: 1px dashed var(--border);
   border-radius: 10px;
   margin-bottom: 12px;
+}
+
+.btn-gerar-padrao {
+  margin-top: 10px;
+}
+
+.btn-submit-hist {
+  margin-bottom: 16px;
 }
 
 .checklist-item,
@@ -1020,10 +1134,12 @@ textarea:focus {
 }
 
 .btn-remover-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: transparent;
   color: var(--muted);
-  padding: 4px 8px;
-  font-size: 0.95rem;
+  padding: 5px;
   border-radius: 6px;
 }
 
@@ -1070,6 +1186,7 @@ textarea:focus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 7px;
   background-color: var(--whats);
   color: #fff;
   text-decoration: none;
