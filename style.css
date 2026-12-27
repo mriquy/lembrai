@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --bg: #f4f5fb;
   --surface: #ffffff;
   --surface-alt: #f8fafc;
@@ -10,6 +11,8 @@
   --primary-soft: #e0e7ff;
   --primary-soft-text: #3730a3;
   --accent: #7c3aed;
+  --header-a: #4f46e5;
+  --header-b: #7c3aed;
   --danger: #dc2626;
   --danger-bg: #fee2e2;
   --warn: #b45309;
@@ -24,6 +27,7 @@
 }
 
 body.escuro {
+  color-scheme: dark;
   --bg: #0f172a;
   --surface: #1e293b;
   --surface-alt: #273449;
@@ -34,6 +38,8 @@ body.escuro {
   --primary-hover: #818cf8;
   --primary-soft: #312e81;
   --primary-soft-text: #c7d2fe;
+  --header-a: #1e1b4b;
+  --header-b: #4c1d95;
   --danger: #fca5a5;
   --danger-bg: #450a0a;
   --warn: #fcd34d;
@@ -64,6 +70,8 @@ body {
 /* Ícones SVG */
 .svg-sprite {
   position: absolute;
+  top: 0;
+  left: 0;
   width: 0;
   height: 0;
   overflow: hidden;
@@ -81,6 +89,7 @@ body {
   stroke-linejoin: round;
   display: inline-block;
   vertical-align: -0.15em;
+  pointer-events: none;
 }
 
 .ico-logo {
@@ -91,9 +100,12 @@ body {
 
 /* Cabeçalho */
 header {
-  background: linear-gradient(135deg, var(--primary), var(--accent));
+  position: relative;
+  z-index: 10;
+  background: linear-gradient(135deg, var(--header-a), var(--header-b));
   color: #fff;
   padding: 26px 20px;
+  transition: background 0.25s;
 }
 
 .header-conteudo {
@@ -182,7 +194,7 @@ button:active {
   background-color: rgba(255, 255, 255, 0.18);
   color: #fff;
   padding: 8px 13px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   font-size: 0.84rem;
 }
 
@@ -192,6 +204,8 @@ button:active {
 
 /* Estrutura principal */
 main {
+  position: relative;
+  z-index: 1;
   max-width: 1080px;
   margin: 26px auto;
   padding: 0 20px;
@@ -297,7 +311,7 @@ textarea:focus {
   border-color: transparent;
 }
 
-/* Chips de múltiplas personalidades */
+/* Chips de personalidades */
 .chips-personalidade {
   display: flex;
   flex-wrap: wrap;
@@ -363,7 +377,7 @@ textarea:focus {
   margin-top: 18px;
 }
 
-/* Topo da lista / alternador */
+/* Alternador Lista / Calendário */
 .topo-lista {
   display: flex;
   justify-content: space-between;
@@ -599,7 +613,7 @@ textarea:focus {
   color: var(--muted);
 }
 
-/* Calendário Mensal */
+/* Calendário */
 .cal-cabecalho {
   display: flex;
   justify-content: space-between;
@@ -1041,7 +1055,7 @@ textarea:focus {
   opacity: 0.88;
 }
 
-/* Checklist & Histórico */
+/* Checklist e Histórico */
 .form-inline-plano {
   display: flex;
   gap: 8px;

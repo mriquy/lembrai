@@ -4,12 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LembraÍ — Lembretes, Calendário &amp; Sugestões</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4.0">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="script.js?v=4.0" defer></script>
 </head>
 <body>
-  <!-- Biblioteca de ícones SVG (carrega rápido e funciona em qualquer sistema) -->
-  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- Biblioteca de ícones SVG -->
+  <svg class="svg-sprite" width="0" height="0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <symbol id="ico-cake" viewBox="0 0 24 24">
         <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/>
@@ -274,7 +275,7 @@
           <svg class="ico" aria-hidden="true"><use href="#ico-bell"></use></svg>
           Ativar alertas
         </button>
-        <button id="btn-tema" class="btn-secundario" type="button">
+        <button id="btn-tema" class="btn-secundario" type="button" aria-pressed="false">
           <svg class="ico" aria-hidden="true"><use href="#ico-moon"></use></svg>
           Modo escuro
         </button>
@@ -283,10 +284,8 @@
   </header>
 
   <main>
-    <!-- Banner automático com datas próximas -->
     <section id="banner-alertas" class="banner escondido" aria-live="polite"></section>
 
-    <!-- Formulário de cadastro e edição -->
     <section id="secao-form" class="card">
       <h2 id="titulo-form">Adicionar nova data</h2>
       <form id="form-lembrete">
@@ -415,7 +414,6 @@
       </form>
     </section>
 
-    <!-- Seção principal: Lista ou Calendário -->
     <section class="card">
       <div class="topo-lista">
         <div class="alternador-vista" role="tablist" aria-label="Modo de visualização">
@@ -431,10 +429,9 @@
         <span id="contador-lembretes" class="contador">0 datas</span>
       </div>
 
-      <!-- Visualização em Lista -->
       <div id="painel-lista">
         <div class="filtros">
-          <input type="search" id="busca-nome" placeholder="Buscar por nome, cidade ou nota...">
+          <input type="search" id="busca-nome" placeholder="Buscar por nome, cidade, gosto ou nota..." autocomplete="off">
           <select id="filtro-periodo">
             <option value="todos">Todas as datas</option>
             <option value="30">Próximos 30 dias</option>
@@ -461,7 +458,6 @@
         <div id="lista-lembretes" class="lista-lembretes"></div>
       </div>
 
-      <!-- Visualização em Calendário Mensal -->
       <div id="painel-calendario" class="escondido">
         <div class="cal-cabecalho">
           <div class="cal-nav">
@@ -502,7 +498,6 @@
     </section>
   </main>
 
-  <!-- Modal de sugestões -->
   <div id="modal-sugestoes" class="modal-fundo escondido" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
     <div class="modal-caixa">
       <button id="modal-fechar" class="modal-fechar" type="button" aria-label="Fechar janela">&times;</button>
@@ -548,7 +543,6 @@
     </div>
   </div>
 
-  <!-- Modal de planejamento (Checklist + Histórico de presentes) -->
   <div id="modal-plano" class="modal-fundo escondido" role="dialog" aria-modal="true" aria-labelledby="plano-titulo">
     <div class="modal-caixa">
       <button id="plano-fechar" class="modal-fechar" type="button" aria-label="Fechar janela">&times;</button>
@@ -570,7 +564,6 @@
     </div>
   </div>
 
-  <!-- Modal de mensagem para WhatsApp -->
   <div id="modal-whatsapp" class="modal-fundo escondido" role="dialog" aria-modal="true" aria-labelledby="whats-titulo">
     <div class="modal-caixa modal-medio">
       <button id="whats-fechar" class="modal-fechar" type="button" aria-label="Fechar janela">&times;</button>
@@ -613,7 +606,6 @@
     </div>
   </div>
 
-  <!-- Modal de escolha ao importar backup -->
   <div id="modal-backup" class="modal-fundo escondido" role="dialog" aria-modal="true" aria-labelledby="backup-titulo">
     <div class="modal-caixa modal-pequeno">
       <button id="backup-fechar" class="modal-fechar" type="button" aria-label="Fechar">&times;</button>
@@ -633,13 +625,10 @@
     </div>
   </div>
 
-  <!-- Notificação rápida (toast) -->
   <div id="toast" class="toast escondido" role="status" aria-live="polite"></div>
 
   <footer>
-    <p>LembraÍ — Seus dados ficam salvos neste navegador. Use <strong>Exportar</strong> para guardar uma cópia completa (incluindo checklist e histórico) e <strong>Agenda</strong> para alarmes no celular.</p>
+    <p>LembraÍ — Seus dados ficam salvos neste navegador. Use <strong>Exportar</strong> para guardar uma cópia completa e o ícone de agenda para alarmes no celular.</p>
   </footer>
-
-  <script src="script.js"></script>
 </body>
 </html>
